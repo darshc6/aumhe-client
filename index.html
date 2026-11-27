@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#502B3A">
+  <meta name="description" content="Discover AÚMHE’s handcrafted copper and Kansa wellness tools, inspired by tradition and made for everyday care.">
+  <title>AÚMHE | Handcrafted Copper &amp; Kansa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Digital approximations; can be adjusted against physical Pantone swatches. */
+      --rose: #836264;       /* Rose taupe */
+      --canvas: #D9C8B4;     /* Dark Beige Canvas, secondary */
+      --plum: #502B3A;       /* Muted Dusky Plum, header / footer */
+      --copper: #E8C6A8;     /* Soft copper logo */
+      --cream: #F8F2E9;
+      --cream-muted: #F5EBE3;
+      --rose-line: rgba(248,242,233,.33);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--rose); color: var(--cream); font: 400 1rem/1.75 'Montserrat', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--copper); outline-offset: 6px; }
+    .shell { max-width: 1200px; padding: 0 42px; margin: 0 auto; }
+    .eyebrow { margin: 0; font-size: .8125rem; line-height: 1.4; letter-spacing: .17em; font-weight: 600; text-transform: uppercase; }
+    /* The signature line is centered directly BELOW the text it belongs to.
+       All lines are 82–84% of their respective text lockup widths. */
+    .diamond-rule { width: 82%; max-width: 100%; display: flex; align-items: center; gap: 12px; }
+    .diamond-rule::before, .diamond-rule::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .60; }
+    .diamond-rule i { display: block; width: 7px; height: 7px; flex: none; border: 1px solid currentColor; transform: rotate(45deg); }
+    .title-lockup { display: inline-flex; flex-direction: column; align-items: center; max-width: 100%; }
+    .title-lockup > .diamond-rule { margin: 18px auto 0; }
+    header { background: var(--plum); border-bottom: 1px solid rgba(248,242,233,.18); }
+    .header-row { min-height: 137px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 25px; }
+    .header-row .link { display: inline-flex; align-items: center; width: fit-content; min-height: 44px; color: var(--cream-muted); font-size: .875rem; font-weight: 500; letter-spacing: .13em; text-transform: uppercase; border-bottom: 1px solid transparent; }
+    .header-row .link:hover { border-color: var(--copper); }
+    .header-row .right-link { justify-self: end; }
+    .brand-lockup { justify-self: center; display: inline-flex; flex-direction: column; align-items: center; gap: 15px; max-width: 100%; }
+    .brand { font: 400 4.0625rem/1 'Tenor Sans', Georgia, serif; letter-spacing: .19em; color: var(--copper); padding-left: .19em; }
+    .brand-lockup .diamond-rule { width: 84%; color: var(--copper); }
+    .hero { padding: clamp(3rem, 8vw, 5.9375rem) 0 clamp(4rem, 9vw, 7rem); }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+    .hero-copy .title-lockup { margin: 29px 0 28px; width: fit-content; max-width: 100%; }
+    .hero-copy h1 { margin: 0; font: 400 clamp(1.875rem, 3.1vw, 2.375rem)/1.2 'Tenor Sans', Georgia, serif; text-wrap: balance; }
+    .hero-copy .diamond-rule { color: var(--copper); }
+    .hero-copy p:last-child { max-width: 380px; margin: 0; color: var(--cream-muted); }
+    .product-gallery { min-width: 0; }
+    .gallery-window { position: relative; background: var(--canvas); border: 1px solid rgba(80,43,58,.23); border-radius: 7px; overflow: hidden; }
+    .gallery-track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+    .gallery-track:focus-visible { outline: 2px solid var(--plum); outline-offset: -4px; }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-slide { position: relative; flex: 0 0 100%; min-width: 0; height: clamp(17rem, 43vw, 30rem); margin: 0; scroll-snap-align: start; display: grid; place-items: center; overflow: hidden; color: var(--plum); background: var(--canvas); }
+    .gallery-slide:nth-child(2) { background: #D4C0AF; }
+    .gallery-slide:nth-child(3) { background: #DCCBB9; }
+    .gallery-slide:nth-child(4) { background: #D2BEAD; }
+    .gallery-slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .collection-card { padding: 1.5rem; text-align: center; }
+    .collection-card .eyebrow { display: block; margin-bottom: .75rem; }
+    .collection-name { font: 400 clamp(1.5rem, 2.5vw, 1.875rem)/1.25 'Tenor Sans', Georgia, serif; text-wrap: balance; }
+    .gallery-controls { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
+    .gallery-controls .gallery-count { font-size: .8125rem; letter-spacing: .12em; color: var(--cream-muted); font-variant-numeric: tabular-nums; }
+    .gallery-arrows { display: flex; gap: 8px; }
+    .gallery-arrow { appearance: none; width: 44px; height: 44px; border: 1px solid rgba(248,242,233,.60); color: var(--cream); background: transparent; cursor: pointer; display: inline-grid; place-items: center; }
+    .gallery-arrow::before { content: ''; width: 8px; height: 8px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
+    .gallery-arrow:first-child::before { transform: rotate(-135deg); }
+    .gallery-arrow:hover { background: rgba(248,242,233,.11); }
+    .gallery-arrow:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+    .shop-link { display: flex; width: fit-content; min-height: 44px; align-items: center; justify-content: center; margin: 10px auto 0; color: var(--cream); font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 500; text-align: center; text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: .4em; }
+    .shop-link:hover { text-decoration-color: currentColor; }
+    .about { border-top: 1px solid var(--rose-line); padding: 70px 0 122px; }
+    .section-heading { margin-bottom: 33px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .section-heading h2 { margin: 0; font: 400 34px/1.2 'Tenor Sans', Georgia, serif; }
+    .section-heading .diamond-rule { color: var(--copper); }
+    .columns { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 50px; }
+    .columns h3 { margin: 0 0 12px; font: 400 25px/1.35 'Tenor Sans', Georgia, serif; }
+    .columns p { max-width: 37ch; margin: 0; color: var(--cream-muted); font-size: 1rem; line-height: 1.65; }
+    .guide { padding: 0 0 102px; }
+    .guide-panel { background: var(--canvas); color: var(--plum); padding: 54px 56px 60px; border-radius: 7px; }
+    .guide-heading { margin-bottom: 34px; display: flex; align-items: center; justify-content: center; text-align: center; }
+    .guide-heading h2 { margin: 0; font: 400 32px/1.2 'Tenor Sans', Georgia, serif; }
+    .guide-heading .diamond-rule { color: var(--plum); }
+    .guide-panel .columns { gap: 40px; }
+    .guide-panel .columns p { color: #5C4B4B; }
+
+    /* Understated expandable detail links, with no boxed or rounded UI. */
+    .expand { margin-top: 6px; max-width: 37ch; }
+    .expand summary {
+      cursor: pointer;
+      width: fit-content;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 4px 0;
+      list-style: none;
+      color: var(--cream);
+      font: 500 .875rem/1.4 'Montserrat', Arial, sans-serif;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+    .expand summary:hover { text-decoration: underline; text-underline-offset: .3em; }
+    .expand summary::-webkit-details-marker { display: none; }
+    .expand summary:focus-visible { outline: 2px solid var(--copper); outline-offset: 4px; }
+    .expand summary .symbol { font: 400 16px/1 'Montserrat', Arial, sans-serif; }
+    .expand summary .less, .expand summary .minus, .expand[open] summary .more, .expand[open] summary .plus { display: none; }
+    .expand[open] summary .less, .expand[open] summary .minus { display: inline; }
+    .expand .expanded-copy { margin-top: 6px; }
+    .expand .expanded-copy p { margin: 0 0 12px; }
+    .expand .expanded-copy p:last-child { margin-bottom: 0; }
+    .guide-panel .expand summary { color: var(--plum); }
+    .guide-panel .expand summary:focus-visible { outline-color: var(--plum); }
+    footer { background: var(--plum); border-top: 1px solid rgba(248,242,233,.18); }
+    .footer-row { min-height: 82px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; color: var(--cream-muted); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; }
+    @media (max-width: 850px) {
+      .brand { font-size: 3.125rem; }
+      .header-row { min-height: 111px; }
+      .hero-grid { grid-template-columns: minmax(0, 1fr); max-width: 660px; }
+      .about { padding-bottom: 80px; }
+      .columns, .guide-panel .columns { gap: 25px; }
+      .guide-panel { padding: 36px; }
+    }
+    @media (max-width: 680px) {
+      .shell { padding-inline: clamp(1.125rem, 5vw, 1.625rem); }
+      .header-row { grid-template-columns: 1fr 1fr; gap: 10px 16px; padding-block: 20px 9px; }
+      .brand-lockup { grid-column: 1 / -1; grid-row: 1; gap: 13px; }
+      .brand { font-size: clamp(2.5rem, 10vw, 3.5rem); }
+      .header-row .link { justify-self: end; }
+      .header-row .right-link { justify-self: start; }
+      .hero-copy .title-lockup { margin: 19px 0 22px; }
+      .section-heading h2, .guide-heading h2 { font-size: 30px; }
+      .columns, .guide-panel .columns { grid-template-columns: 1fr; gap: 28px; }
+      .columns article + article { border-top: 1px solid var(--rose-line); padding-top: 22px; }
+      .guide-panel .columns article + article { border-color: rgba(80,43,58,.24); }
+      .about { padding: 52px 0 62px; }
+      .guide { padding-bottom: 60px; }
+      .guide-panel { padding: 32px clamp(1.125rem, 5vw, 2rem) 30px; }
+      .footer-row { min-height: 74px; padding-block: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <nav class="shell header-row" aria-label="Main">
+      <a class="link" href="#about">Our Story</a>
+      <a href="#top" class="brand-lockup" aria-label="AÚMHE home">
+        <span class="brand">AÚMHE</span>
+        <span class="diamond-rule" aria-hidden="true"><i></i></span>
+      </a>
+      <a class="link right-link" href="#guide">Care &amp; Use</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Handcrafted copper &amp; Kansa</p>
+          <div class="title-lockup">
+            <h1 id="hero-title">The beauty of simple rituals.</h1>
+            <div class="diamond-rule" aria-hidden="true"><i></i></div>
+          </div>
+          <p>Thoughtful wellness tools inspired by tradition and made for everyday care.</p>
+        </div>
+        <div class="product-gallery">
+          <div class="gallery-window">
+            <div class="gallery-track" id="product-gallery" tabindex="0" role="region" aria-label="Product collection. Swipe or use the arrow keys to browse.">
+              <figure class="gallery-slide">
+                <figcaption class="collection-card"><span class="eyebrow" aria-hidden="true">The Collection</span><span class="collection-name">Copper Tongue Scraper</span></figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <figcaption class="collection-card"><span class="eyebrow" aria-hidden="true">The Collection</span><span class="collection-name">Double-Handle Scraper</span></figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <figcaption class="collection-card"><span class="eyebrow" aria-hidden="true">The Collection</span><span class="collection-name">Kansa Gua Sha</span></figcaption>
+              </figure>
+              <figure class="gallery-slide">
+                <figcaption class="collection-card"><span class="eyebrow" aria-hidden="true">The Collection</span><span class="collection-name">Kansa Ritual Collection</span></figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="gallery-controls">
+            <span class="gallery-count" id="gallery-count" aria-live="polite">01 / 04</span>
+            <div class="gallery-arrows">
+              <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Previous product" aria-controls="product-gallery"></button>
+              <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Next product" aria-controls="product-gallery"></button>
+            </div>
+          </div>
+          <a class="shop-link" href="https://www.amazon.com/s?k=A%C3%9AMHE" target="_blank" rel="noopener noreferrer" aria-label="Search for AÚMHE on Amazon (opens in a new tab)">Search for AÚMHE on Amazon</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="shell">
+        <div class="section-heading">
+          <div class="title-lockup">
+            <h2 id="about-title">The Brand</h2>
+            <div class="diamond-rule" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+        <div class="columns">
+          <article>
+            <h3>Our Story</h3>
+            <p>Traditional self-care, interpreted with a modern sensibility.</p>
+            <details class="expand" name="brand-details">
+              <summary><span class="more">Discover More</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>AÚMHE reimagines traditional self-care through thoughtfully crafted copper and Kansa tools. Rooted in Ayurvedic inspiration and shaped for contemporary routines, each piece is designed to feel simple, beautiful, and enduring.</p></div>
+            </details>
+          </article>
+          <article>
+            <h3>Purpose</h3>
+            <p>To bring intention and simplicity to daily rituals.</p>
+            <details class="expand" name="brand-details">
+              <summary><span class="more">Discover More</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>Our purpose is to make everyday care a more considered experience. We value useful design, lasting materials, and small, uncomplicated moments that invite you to slow down.</p></div>
+            </details>
+          </article>
+          <article>
+            <h3>Founder</h3>
+            <p>A personal appreciation for thoughtful craft and lasting materials.</p>
+            <details class="expand" name="brand-details">
+              <summary><span class="more">Discover More</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>AÚMHE was envisioned as a meeting point between heritage-inspired wellness and quiet, modern design.</p></div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide" id="guide" aria-labelledby="guide-title">
+      <div class="shell">
+        <div class="guide-panel">
+          <div class="guide-heading">
+            <div class="title-lockup">
+              <h2 id="guide-title">Care &amp; Use</h2>
+              <div class="diamond-rule" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+          <div class="columns">
+            <article>
+              <h3>Instructions</h3>
+            <p>Follow the technique provided with your product.</p>
+            <details class="expand" name="care-details">
+              <summary><span class="more">View Details</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>Every AÚMHE tool has its own technique. Use copper tongue scrapers gently, without pressing hard or triggering a gag reflex. For Kansa massage tools, cleanse the area and use a suitable oil or other lubricant as described in the accompanying leaflet. Consult your product’s instructions before first use.</p></div>
+            </details>
+            </article>
+            <article>
+              <h3>Care</h3>
+            <p>Clean and dry after use; store in a dry place.</p>
+            <details class="expand" name="care-details">
+              <summary><span class="more">View Details</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>Clean your tool after use and dry it thoroughly before storing. Copper and Kansa may naturally develop a darker patina over time. Follow the care leaflet for your specific material, and avoid harsh or abrasive cleaning methods unless the instructions expressly recommend them.</p></div>
+            </details>
+            </article>
+            <article>
+              <h3>Warning</h3>
+            <p>Use gently. Stop if irritation occurs. Refer to product-specific warnings.</p>
+            <details class="expand" name="care-details">
+              <summary><span class="more">View Details</span><span class="less">Show Less</span><span class="symbol plus" aria-hidden="true">+</span><span class="symbol minus" aria-hidden="true">−</span></summary>
+              <div class="expanded-copy"><p>Use gentle pressure only. Do not use on irritated or broken skin, or use a tongue scraper on an irritated tongue. Stop immediately if pain or irritation occurs. Keep tools away from young children unless appropriately supervised. Always follow the warnings supplied with your specific product.</p></div>
+            </details>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <span>© 2026 AÚMHE</span>
+      <span>Made with intention</span>
+    </div>
+  </footer>
+  <script>
+    (function () {
+      const track = document.getElementById('product-gallery');
+      const counter = document.getElementById('gallery-count');
+      const slides = Array.from(track.querySelectorAll('.gallery-slide'));
+      const prev = document.getElementById('gallery-prev');
+      const next = document.getElementById('gallery-next');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let index = 0;
+      let scrollTimer;
+
+      function goTo(nextIndex) {
+        const wraps = nextIndex < 0 || nextIndex >= slides.length;
+        index = (nextIndex + slides.length) % slides.length;
+        track.scrollTo({
+          left: slides[index].offsetLeft,
+          behavior: reducedMotion.matches || wraps ? 'auto' : 'smooth'
+        });
+      }
+
+      prev.addEventListener('click', () => goTo(index - 1));
+      next.addEventListener('click', () => goTo(index + 1));
+      track.addEventListener('keydown', (event) => {
+        const destination = {
+          ArrowLeft: index - 1,
+          ArrowRight: index + 1,
+          Home: 0,
+          End: slides.length - 1
+        }[event.key];
+        if (destination === undefined) return;
+        event.preventDefault();
+        goTo(destination);
+      });
+
+      track.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(() => {
+          index = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+          const position = String(index + 1).padStart(2, '0');
+          const total = String(slides.length).padStart(2, '0');
+          const label = position + ' / ' + total;
+          if (counter.textContent !== label) counter.textContent = label;
+        }, 100);
+      }, { passive: true });
+    }());
+  </script>
+</body>
+</html>
